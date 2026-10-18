@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "seed_id": 1,
+    "quantity": 10,
+    "wanted_crop": "Огурец",
+    "status": "closed"
+  },
+  {
+    "id": 2,
+    "seed_id": 3,
+    "quantity": 8,
+    "wanted_crop": "Томат",
+    "status": "open"
+  }
+]
