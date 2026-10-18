@@ -1,3 +1,8 @@
+pr5/
+pr6/
+*.pyc
+.pypytest_cache/
+
 # Виртуальное окружение
 venv/
 .venv/
