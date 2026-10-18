@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}История обменов — Обмен семенами{% endblock %}
+{% block content %}
+<h1>История обменов</h1><p class="text-muted">Записей: {{ exchanges|length }}</p>
+{% for exchange in exchanges %}{% include 'exchange_history/includes/exchange_card.html' %}
+{% empty %}<p>Обменов пока нет.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,5 @@
+<article class="card shadow-sm mb-3"><div class="card-body">
+  <h2 class="h5"><a href="{% url 'exchange_history:detail' exchange.id %}">Обмен №{{ exchange.id }}</a></h2>
+  <p>{{ exchange.requester }} · {{ exchange.requested_quantity }} шт. на {{ exchange.offered_quantity }} шт.</p>
+  {% include 'exchange_history/includes/exchange_status.html' %}
+</div></article>

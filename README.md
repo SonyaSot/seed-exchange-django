@@ -1,83 +1,41 @@
-# Практическая работа №5 — сервис обмена семенами (Django)
+# Сервис обмена семенами — ПР6 (Django-шаблоны)
 
-Сквозной проект ПР1–ПР3 продолжен в ПР5. Исходная консольная версия
-и три класса `Seed`, `Offer`, `Exchange` сохранены без замены на Django ORM.
+Развитие индивидуального сквозного проекта ПР1–ПР5. Сохранены консольное приложение `main.py`, классы `Seed`, `Offer`, `Exchange`, JSON-хранилище и тесты.
 
-## Запуск в PowerShell (из папки проекта)
+## Запуск на Windows / VS Code (PowerShell)
 
 ```powershell
-py -m venv .venv
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
+py -m venv pr6
+.\pr6\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python manage.py check
 python manage.py runserver
 ```
 
-Откройте http://127.0.0.1:8000/ в браузере. Остановить сервер — Ctrl+C.
+Откройте http://127.0.0.1:8000/ . Основные маршруты: `/`, `/seeds/`, `/seeds/1/`, `/offers/`, `/offers/1/`, `/exchanges/`, `/exchanges/1/`. Числовые ID должны существовать в JSON. Для отсутствующих объектов сервер возвращает 404.
 
-## Страницы и маршруты
+## Архитектура ПР6
 
-| URL | Назначение |
-|---|---|
-| `/` | главная страница и навигация |
-| `/seeds/` | список партий семян |
-| `/seeds/<int:seed_id>/` | конкретная партия семян |
-| `/offers/` | все предложения обмена |
-| `/offers/<int:offer_id>/` | отдельное предложение |
-| `/exchanges/` | история обменов |
-| `/exchanges/<int:exchange_id>/` | отдельная запись истории |
-| неизвестный URL | собственная страница 404 |
+- `seed_exchange_web/`: настройки и корневые маршруты Django.
+- `homepage/`: главная страница и обработчик 404.
+- `seed_catalog/`: каталог партий и карточки семян.
+- `trade_offers/`: предложения обмена.
+- `exchange_history/`: история проведённых обменов.
+- `templates/base.html`: общий макет HTML, Bootstrap, CSS, JS и подвал.
+- `templates/includes/navigation.html`: общая навигация через `{% url %}`.
+- `*/templates/*/`: дочерние шаблоны с `{% extends %}`, `{% block %}`, `{% for %}`, `{% empty %}`, `{% if %}`, фильтрами и включаемыми карточками `{% include %}`.
+- `homepage/static/homepage/`: собственные CSS и JavaScript.
+- `web_data.py`, `storage.py`, `data/*.json`: источник данных, как в ПР3/ПР5. Django ORM не используется.
 
-## Организация проекта
+Все views вызывают `render(request, template, context)`: HTML-строки и функция `page()` из ПР5 удалены. Ссылки используют именованные URL-пространства `homepage`, `seed_catalog`, `trade_offers`, `exchange_history`.
 
-- `seed_exchange_web/`: Django-конфигурация и корневые URL.
-- `homepage/`: главная страница, общий каркас `page()` и ошибка 404.
-- `seed_catalog/`: список партий семян и детали партии.
-- `trade_offers/`: предложения обменов и их детали.
-- `exchange_history/`: история обменов и детали записи.
-- `web_data.py`: чтение JSON посредством существующего `storage.py`.
-- `models.py`: классы ПР3 `Seed`, `Offer`, `Exchange`.
-- `seeds.py`, `offers.py`, `storage.py`, `main.py`: код ПР3.
-- `tests/`: тесты объектной модели и Django-маршрутов.
-
-## Данные
-
-Существующие данные размещаются в каталоге `data/`: `seeds.json`,
-`offers.json`, `exchanges.json`. В архив включены учебные примеры семян, предложений и обмена.
-Если файлов нет, страницы отобразят пустые списки. Добавлять данные можно через прежнее консольное меню:
-
-```powershell
-python main.py
-```
-
-После изменения данных достаточно обновить страницы в браузере.
-JSON не преобразуется в Django ORM. Сайт на этом этапе только читает данные;
-веб-формы и редактирование появятся в следующих практических работах.
-
-## Тестирование и качество
+## Проверка
 
 ```powershell
 python -m pytest -v
 python -m flake8 .
 python manage.py check
+python manage.py findstatic homepage/css/style.css
 ```
 
-## Git (в существующем репозитории)
-
-```powershell
-git status
-git add .
-git commit -m "PR5: add Django pages for seed exchange"
-git push
-```
-
-В методичке требуется префикс `PR5:`. Коммит выполняется пользователем
-в своём репозитории; в исходном ZIP каталога `.git` не было.
-
-## Что реализовано в ПР5
-
-HTTP GET, раздельные URLconf, view-функции, `HttpResponse`,
-динамические маршруты с целочисленными ID, навигация, HTML, CSS,
-Bootstrap 5.3 CDN, 404, отображение объектов из JSON.
-Django ORM, Forms, авторизация и запись из веб-интерфейса не требуются.
+При необходимости проверяйте страницы в браузере, включая ошибку 404 при открытии несуществующего ID. Для сохранения работы в исходном Git-репозитории используйте `git add .` и `git commit -m "PR6: Django templates and static files"`. В переданном архиве история Git не включена.

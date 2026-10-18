@@ -79,8 +79,9 @@ def evaluate_exchange(seeds: dict[int, Seed], offer: Offer,
              and requester_seed.is_fresh(current_year))
     enough = (offer.seed.has_quantity(offer.quantity)
               and requester_seed.has_quantity(requested_quantity))
-    return fresh, enough, calculate_exchange_ratio(offer.quantity,
-                                                   requested_quantity)
+    return fresh, enough, calculate_exchange_ratio(
+        offer.quantity, requested_quantity
+    )
 
 
 def check_exchange_status(seeds: dict[int, Seed], offer: Offer,

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Обмен №{{ exchange.id }} — Обмен семенами{% endblock %}
+{% block content %}
+<h1>Обмен №{{ exchange.id }}</h1>
+<div class="card shadow-sm"><div class="card-body">
+<p>Предложение: <a href="{% url 'trade_offers:detail' exchange.offer.id %}">№{{ exchange.offer.id }}</a></p>
+<p>Участник: {{ exchange.requester }}</p>
+<p>Отдал: {{ exchange.requested_quantity }} шт. партии <a href="{% url 'seed_catalog:detail' exchange.requester_seed.id %}">№{{ exchange.requester_seed.id }}</a></p>
+<p>Получил: {{ exchange.offered_quantity }} шт.</p>
+<p>Соотношение: {{ exchange.ratio }}</p>
+<p>Статус: {% include 'exchange_history/includes/exchange_status.html' %}</p>
+</div></div><a class="btn btn-link mt-3" href="{% url 'exchange_history:list' %}">← К истории</a>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Каталог семян — Обмен семенами{% endblock %}
+{% block content %}
+<h1>Каталог семян</h1><p class="text-muted">Всего партий: {{ seeds|length }}</p>
+<div class="row g-3">{% for seed in seeds %}
+  <div class="col-md-6 col-xl-4">{% include 'seed_catalog/includes/seed_card.html' %}</div>
+{% empty %}<p>Пока нет семян.</p>{% endfor %}</div>
+{% endblock %}

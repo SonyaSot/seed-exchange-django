@@ -1,4 +1,4 @@
-"""Настройки Django для сквозного проекта ПР5."""
+"""Настройки Django для сквозного проекта ПР6."""
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -29,7 +29,7 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'seed_exchange_web.urls'
 TEMPLATES = [{
     'BACKEND': 'django.template.backends.django.DjangoTemplates',
-    'DIRS': [],
+    'DIRS': [BASE_DIR / 'templates'],
     'APP_DIRS': True,
     'OPTIONS': {'context_processors': [
         'django.template.context_processors.debug',

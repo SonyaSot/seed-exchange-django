@@ -1,4 +1,3 @@
-# flake8: noqa: E402
 """Проверки URL, HTML, данных и обработки 404 для Django."""
 import os
 
@@ -53,3 +52,22 @@ def test_dynamic_urls_and_404(client):
         response = client.get('/nonexistent/')
         assert response.status_code == 404
         assert 'страница не найдена' in response.content.decode()
+
+
+def test_template_inheritance_and_named_navigation(client):
+    """Главная работает через шаблон с общим меню и CSS."""
+    response = client.get('/')
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert '/seeds/' in html
+    assert '/offers/' in html
+    assert '/exchanges/' in html
+    assert '/static/homepage/css/style.css' in html
+    assert 'Сервис обмена семенами' in html
+
+
+def test_seed_template_empty_collection(client, monkeypatch):
+    monkeypatch.setattr('seed_catalog.views.get_seeds', lambda: {})
+    response = client.get('/seeds/')
+    assert response.status_code == 200
+    assert 'Пока нет семян' in response.content.decode()

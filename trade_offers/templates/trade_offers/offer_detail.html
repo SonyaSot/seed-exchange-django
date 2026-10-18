@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Предложение №{{ offer.id }} — Обмен семенами{% endblock %}
+{% block content %}
+<h1>Предложение №{{ offer.id }}</h1>
+<div class="card shadow-sm"><div class="card-body">
+<p>Владелец: {{ offer.seed.owner }}</p>
+<p>Предлагает: <a href="{% url 'seed_catalog:detail' offer.seed.id %}">{{ offer.seed.crop }} «{{ offer.seed.variety }}»</a>, {{ offer.quantity }} шт.</p>
+<p>Ищет: {{ offer.wanted_crop|default:'любую культуру' }}</p>
+<p>Статус: {% include 'trade_offers/includes/offer_status.html' %}</p>
+</div></div><a class="btn btn-link mt-3" href="{% url 'trade_offers:list' %}">← К предложениям</a>
+{% endblock %}
