@@ -1,0 +1,5 @@
+Django>=5.2,<5.3
+Pillow>=10.0
+pytest>=8.0
+pytest-django>=4.8
+flake8>=7.0

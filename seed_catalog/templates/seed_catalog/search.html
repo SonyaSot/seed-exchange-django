@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Поиск семян — SQL{% endblock %}
+{% block content %}
+<h1>Поиск семян через Django ORM</h1>
+<p class="text-muted">Фильтрация через Django ORM и параметры GET.</p>
+<form class="row g-3 mb-4" method="get">
+ <div class="col-md-5"><label class="form-label" for="crop">Культура</label>
+ <input class="form-control" id="crop" name="crop" value="{{ crop }}" placeholder="Томат"></div>
+ <div class="col-md-4"><label class="form-label" for="quantity">Минимальное количество</label>
+ <input class="form-control" id="quantity" name="min_quantity" type="number" min="0" value="{{ min_quantity }}"></div>
+ <div class="col-md-3 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Найти</button></div>
+</form>
+{% if error %}<p class="alert alert-danger">{{ error }}</p>{% endif %}
+<table class="table table-striped"><thead><tr><th>ID</th><th>Культура</th><th>Сорт</th><th>Владелец</th><th>Количество</th></tr></thead><tbody>
+{% for seed in seeds %}<tr><td>{{ seed.id }}</td><td>{{ seed.crop }}</td><td>{{ seed.variety }}</td><td>{{ seed.owner }}</td><td>{{ seed.quantity }}</td></tr>
+{% empty %}<tr><td colspan="5">Нет подходящих партий семян.</td></tr>{% endfor %}
+</tbody></table><p>Найдено: {{ seeds|length }}</p>
+{% endblock %}

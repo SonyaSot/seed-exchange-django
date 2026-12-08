@@ -1,0 +1,6 @@
+<article class="card shadow-sm mb-3"><div class="card-body">
+  <h2 class="h5"><a href="{% url 'trade_offers:detail' offer.id %}">Предложение №{{ offer.id }}</a></h2>
+  <p>{{ offer.seed.owner }} отдаёт {{ offer.seed.crop }} «{{ offer.seed.variety }}» — {{ offer.quantity }} шт.</p>
+  <p>Взамен: {{ offer.wanted_crop|default:'любая культура' }}</p>
+  {% include 'trade_offers/includes/offer_status.html' %}
+</div></article>

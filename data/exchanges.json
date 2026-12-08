@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1,
+    "offer_id": 1,
+    "requester": "Борис",
+    "requester_seed_id": 2,
+    "offered_quantity": 10,
+    "requested_quantity": 15,
+    "ratio": 0.67,
+    "status": "Обмен возможен"
+  }
+]

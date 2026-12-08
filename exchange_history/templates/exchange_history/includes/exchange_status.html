@@ -1,0 +1,3 @@
+{% if exchange.status == 'completed' %}<span class="badge text-bg-success">Завершён</span>
+{% elif exchange.status == 'cancelled' %}<span class="badge text-bg-secondary">Отменён</span>
+{% else %}<span class="badge text-bg-info">{{ exchange.status|default:'Не указан' }}</span>{% endif %}
