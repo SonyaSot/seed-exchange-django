@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "owner": "Анна",
+    "crop": "Томат",
+    "variety": "Черри",
+    "quantity": 30,
+    "harvest_year": 2025
+  },
+  {
+    "id": 2,
+    "owner": "Борис",
+    "crop": "Огурец",
+    "variety": "Муромский",
+    "quantity": 35,
+    "harvest_year": 2025
+  },
+  {
+    "id": 3,
+    "owner": "Мария",
+    "crop": "Перец",
+    "variety": "Сладкий",
+    "quantity": 24,
+    "harvest_year": 2026
+  }
+]

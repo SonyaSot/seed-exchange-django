@@ -1,0 +1,5 @@
+[flake8]
+exclude = venv,.venv,pr5,pr6,pr7,.git,__pycache__,migrations
+max-line-length = 79
+per-file-ignores =
+    tests/test_web.py:E402
