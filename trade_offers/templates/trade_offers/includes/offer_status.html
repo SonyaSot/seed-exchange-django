@@ -1,0 +1,4 @@
+{% if offer.status == 'open' %}<span class="badge text-bg-success">Активно</span>
+{% elif offer.status == 'closed' %}<span class="badge text-bg-secondary">Закрыто</span>
+{% elif offer.status == 'cancelled' %}<span class="badge text-bg-danger">Отменено</span>
+{% else %}<span class="badge text-bg-info">{{ offer.status|default:'Статус неизвестен' }}</span>{% endif %}

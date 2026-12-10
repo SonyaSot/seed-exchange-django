@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Предложения — Обмен семенами{% endblock %}
+{% block content %}<p><a class="btn btn-success" href="{% url 'trade_offers:create' %}">Добавить предложение</a></p>
+<h1>Предложения обмена</h1><p class="text-muted">Количество предложений: {{ offers|length }}</p>
+{% for offer in offers %}{% include 'trade_offers/includes/offer_card.html' %}
+{% empty %}<p>Предложений пока нет.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,10 @@
+body { background: #f4f8f3; color: #20352b; }
+.navbar { background: #285b43; }
+.navbar .nav-link { color: #f6fff8; }
+.navbar .nav-link:hover { color: #d3ff9f; }
+.card { border: 1px solid #d7e6d9; border-radius: 14px; }
+.card a { color: #28694a; }
+.hero { background: #fff; border: 1px solid #dceadc; }
+.eyebrow { color: #397450; font-size: .8rem; letter-spacing: .12em; font-weight: 700; }
+.seed-card { transition: transform .15s ease; }
+.seed-card:hover { transform: translateY(-2px); }

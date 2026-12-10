@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Главная — Обмен семенами{% endblock %}
+{% block content %}
+<section class="hero p-4 p-md-5 rounded-4 shadow-sm">
+  <span class="eyebrow">СКВОЗНОЙ ПРОЕКТ · ПР14</span>
+  <h1 class="display-5 fw-bold mt-2">Сервис обмена семенами</h1>
+  <p class="lead">Каталог партий семян, предложения участников и история обменов.</p>
+  <p>Данные хранятся в SQLite и обрабатываются Django ORM. Практическая работа №13.</p>
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a href="{% url 'seed_catalog:list' %}" class="btn btn-success">Каталог семян</a>
+    <a href="{% url 'trade_offers:list' %}" class="btn btn-outline-success">Предложения</a>
+    <a href="{% url 'exchange_history:list' %}" class="btn btn-outline-secondary">История обменов</a>
+  </div>
+</section>
+{% endblock %}

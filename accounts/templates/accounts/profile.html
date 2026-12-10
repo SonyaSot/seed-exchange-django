@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Мой профиль</h1><p>Пользователь: <strong>{{ request.user.username }}</strong></p>
+<form method="post" class="card card-body mb-3">{% csrf_token %}{{ form.as_p }}<button class="btn btn-success">Сохранить профиль</button></form>
+<p><a href="{% url 'accounts:password_change' %}">Сменить пароль</a></p>
+<h2>Мои партии семян</h2>{% for seed in my_seeds %}<p><a href="{{ seed.get_absolute_url }}">{{ seed.crop }} «{{ seed.variety }}»</a></p>{% empty %}<p>Пока нет собственных партий.</p>{% endfor %}
+{% endblock %}
